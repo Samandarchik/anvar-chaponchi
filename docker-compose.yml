@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  shop-backend:
+    build: .
+    ports:
+      - "1111:1111"
+    volumes:
+      - ./data:/root/data
+      - ./uploads/images:/root/uploads/images
+    environment:
+      - IMAGES_DIR=/root/uploads/images
+      - DATA_DIR=/root/data
+    command: ["./main"]
+
+  # Postgres ma'lumotlar bazasi yo'q, faqat backend kerak bo'lsa, shu qismni olib tashlashingiz mumkin
+  # postgres:
+  #   image: postgres:13
+  #   environment:
+  #     POSTGRES_USER: your_user
+  #     POSTGRES_PASSWORD: your_password
+  #     POSTGRES_DB: your_database
+  #   volumes:
+  #     - ./data/db:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"

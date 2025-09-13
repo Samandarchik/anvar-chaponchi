@@ -1447,7 +1447,6 @@ func main() {
 	// Initialize
 	initDirectories()
 	loadDatabase()
-
 	// Setup routes
 	router := setupRoutes()
 
@@ -1461,5 +1460,5 @@ func main() {
 	fmt.Println("🔑 JWT Authentication yoqilgan")
 	fmt.Println("📱 Telegram Bot Integration yoqilgan")
 
-	log.Fatal(http.ListenAndServe(":8080", router))
+	log.Fatal(http.ListenAndServe(":1111", router))
 }
